@@ -1,0 +1,12 @@
+From: Acme Accounts <accounts@acme.example.co.uk>
+To: finance@example.com
+Subject: Invoice INV-1001
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+Invoice INV-1001 for 480.00 GBP is attached. Payment details are
+unchanged from our usual account.
+
+Thank you,
+Acme Supplies Ltd

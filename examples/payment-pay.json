@@ -1,0 +1,10 @@
+{
+  "source": "operator",
+  "supplier": "Acme Supplies Ltd",
+  "invoice_no": "INV-1001",
+  "amount": 480.0,
+  "currency": "GBP",
+  "sort_code": "08-99-99",
+  "account": "66374958",
+  "from": "accounts@acme.example.co.uk"
+}
