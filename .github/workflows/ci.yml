@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/benchmark.py
+      - run: python3 scripts/validate_skill.py
+      - run: python3 scripts/secret_scan.py .
+      - run: pip install .
+      - run: supplier-payment-gate --version
+      - run: supplier-payment-gate demo --dir /tmp/supplier-payment-gate-demo
