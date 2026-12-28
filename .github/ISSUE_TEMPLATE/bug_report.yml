@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible problem in Supplier Payment Gate
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste real supplier bank details, register files or payment history. Fictional data only.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Smallest command or fixture that shows the problem. Synthetic data only.
+      placeholder: "supplier-payment-gate check-message --demo"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag or commit, plus your Python or Node version.
+    validations:
+      required: true
