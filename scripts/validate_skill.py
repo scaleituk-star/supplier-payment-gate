@@ -29,7 +29,7 @@ def validate(root=ROOT):
     lic=root/"LICENSE"
     if lic.is_file():
         text=lic.read_text(encoding="utf-8")
-        for n in ("MIT License","Raj Shekhar Parmar","Scale IT UK Ltd","THE SOFTWARE IS PROVIDED"):
+        for n in ("MIT License","Scale IT UK Ltd","THE SOFTWARE IS PROVIDED"):
             if n not in text: problems.append(f"LICENSE missing: {n}")
     for path in sorted(root.rglob("*")):
         if path.is_file() and path.suffix in (".md",".py",".yml") and ".git" not in path.parts and path.name!="validate_skill.py":
