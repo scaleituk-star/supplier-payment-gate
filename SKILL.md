@@ -1,6 +1,6 @@
 ---
 name: supplier-payment-gate
-description: Use when a supplier invoice is about to be paid, when bank details have changed or a supplier asks to be paid to a new account, when an invoice email looks urgent or slightly off, or when checking for duplicate payments. Returns PAY, HOLD or DO-NOT-PAY against a pre-held masked supplier register, UK modulus checking, lookalike-domain and Reply-To checks, duplicate fingerprints, PDF markers, and human Confirmation of Payee and pre-held callback records.
+description: Use when a supplier invoice is about to be paid, when a pasted email or WhatsApp message asks for bank-detail changes, when bank details have changed or a supplier asks to be paid to a new account, when an invoice email looks urgent or slightly off, or when checking for duplicate payments. Returns PAY, HOLD or DO-NOT-PAY against a pre-held masked supplier register, UK modulus checking, lookalike-domain and Reply-To checks, duplicate fingerprints, PDF markers, and human Confirmation of Payee and pre-held callback records.
 ---
 
 # Supplier Payment Gate
@@ -69,3 +69,11 @@ request itself.
   history, audit log or output.
 - **Evidence, not accusation.** Tell a supplier you are verifying
   details as routine. Never accuse on a gate verdict alone.
+
+6. **Pasted message check.** For an email or WhatsApp bank-change request,
+   run `supplier-payment-gate check-message --register register.json --supplier "Supplier Ltd" --file message.txt`
+   (or pipe the text on stdin; add `--headers headers.txt` for raw email
+   headers). It never returns PAY: NO-CHANGE-DETECTED still needs the
+   normal payment check, HOLD needs pre-held callback plus Confirmation
+   of Payee recorded through the main gate, DO-NOT-PAY means stop and
+   warn the supplier on the pre-held number.

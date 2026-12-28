@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.0
+
+- `check-message`: paste an email or WhatsApp invoice-change message
+  (headers optional) and get HOLD with a callback script and
+  Confirmation of Payee checklist, DO-NOT-PAY for secrecy-plus-change,
+  lookalike sender, Reply-To mismatch or a supplied callback number
+  that is not pre-held, or NO-CHANGE-DETECTED. It never returns PAY;
+  pasted text cannot authorise payment.
+- Message-check JSON masks the sort code and never returns it in
+  full. Bank details in a message with no pre-held register entry
+  to compare against HOLD instead of reading as unchanged.
+- Message check reads contiguous, spaced and dotted sort codes and
+  account numbers; partial bank instructions HOLD with or without
+  a register; an IBAN always HOLDs; callback numbers in
+  parenthesised, 0044 and slashed formats are recognised; digit
+  sequences, including underscore-grouped, are scrubbed from every
+  echoed field.
+
 ## 1.3.0
 
 - Usable in two minutes: `pip install` package with a

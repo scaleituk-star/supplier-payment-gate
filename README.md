@@ -40,6 +40,39 @@ column mappings and the payment-run workflow are in
 clone instead of pip: `pip install .` in the repo root, or run
 `python3 scripts/payment_gate.py` with the same commands.
 
+## Got a message saying bank details changed?
+
+Paste it in before you pay anything. Email text or a WhatsApp
+message, headers optional:
+
+```bash
+supplier-payment-gate check-message --demo
+supplier-payment-gate check-message --register register.json \
+  --supplier "Acme Supplies Ltd" --file message.txt
+# or paste on stdin; add --headers headers.txt if you have raw headers
+```
+
+It reads the sort code, account, amount and invoice from the text,
+compares them with your pre-held register, checks the sender domain
+and Reply-To for lookalikes, compares any WhatsApp sender or callback
+number in the message with the number you held before the request
+arrived, and flags urgency and secrecy wording. A change comes back
+HOLD with the exact callback script and Confirmation of Payee
+checklist. Secrecy plus a change, a lookalike sender, a Reply-To
+mismatch, or a callback number supplied in the message that is not
+your pre-held number come back DO-NOT-PAY.
+
+It never returns PAY. Pasted text is attacker-controlled, so the best
+result is NO-CHANGE-DETECTED, and that still needs the normal payment
+check below. It cannot prove who sent a message, cannot hear a voice
+note or judge a cloned voice, and cannot see mailbox authentication
+you did not paste. Full account and phone numbers from the message
+are masked in every output, and digit sequences are scrubbed from
+every echoed field, including underscore-grouped digits. Contiguous,
+spaced and dotted sort codes and account numbers are read; a partial
+bank instruction holds, and an IBAN always holds because it cannot be
+compared with the sort-code and account register.
+
 ## Limits first
 
 - Local only. No network, no bank lookup, no Confirmation of Payee API.
@@ -220,7 +253,7 @@ python3 scripts/validate_skill.py
 python3 scripts/secret_scan.py .
 ```
 
-56 tests, benchmark 32/32 synthetic, CI on every push. Python standard
+81 tests, benchmark 32/32 synthetic, CI on every push. Python standard
 library only. MIT licence.
 
 Maintained by Scale IT UK: https://scaleituk.com

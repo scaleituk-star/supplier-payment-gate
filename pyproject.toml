@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "supplier-payment-gate"
-version = "1.3.0"
+version = "1.4.0"
 description = "PAY / HOLD / DO-NOT-PAY gate for supplier payments: pre-held register, bank-change callback plus Confirmation of Payee, duplicate and lookalike checks"
 readme = "README.md"
 license = { text = "MIT" }
@@ -24,7 +24,7 @@ supplier-payment-gate = "payment_gate:main"
 Homepage = "https://github.com/scaleituk-star/supplier-payment-gate"
 
 [tool.setuptools]
-py-modules = ["payment_gate", "supplier_payment_gate"]
+py-modules = ["payment_gate", "supplier_payment_gate", "message_check"]
 
 [tool.setuptools.package-dir]
 "" = "scripts"
