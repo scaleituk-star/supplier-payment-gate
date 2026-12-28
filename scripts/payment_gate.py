@@ -34,7 +34,7 @@ from email import policy
 from email.utils import getaddresses
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 EXIT = {"PAY": 0, "HOLD": 4, "DO-NOT-PAY": 5}
 FRESH_HOURS = 72          # callback / CoP records older than this are stale
 MAX_AMOUNT = 999_999_999.99
@@ -1420,6 +1420,19 @@ def main(argv=None):
     p_batch.add_argument("--report", help="write an HTML report here")
     p_batch.add_argument("--json", action="store_true")
 
+    p_msg = sub.add_parser(
+        "check-message",
+        help="paste an email or WhatsApp invoice-change message and "
+             "check it before paying; never returns PAY")
+    p_msg.add_argument("--register", help="pre-held supplier register")
+    p_msg.add_argument("--supplier", help="supplier name as registered")
+    p_msg.add_argument("--file", help="message text file (default: stdin)")
+    p_msg.add_argument("--headers",
+                       help="raw email headers file, if you have them")
+    p_msg.add_argument("--demo", action="store_true",
+                       help="run three fictional message scenarios")
+    p_msg.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
     weights = load_weights(args.weights) if getattr(args, "weights", None) else None
 
@@ -1524,6 +1537,44 @@ def main(argv=None):
               f"check-csv {paths['register']} --csv {paths['payments_csv']} "
               f"--history {paths['history']} --record")
         return 0
+    if args.command == "check-message":
+        import message_check
+        if args.demo:
+            for title, result in message_check.run_demo():
+                print(f"[{title}]")
+                message_check.print_result(result)
+            return 0
+        register = None
+        if args.register:
+            try:
+                register = load_register(args.register)
+            except ValueError as exc:
+                print(f"REFUSED: {exc}")
+                return 2
+        if args.file:
+            try:
+                text = Path(args.file).read_text(encoding="utf-8")
+            except OSError as exc:
+                print(f"REFUSED: message file unreadable: {exc}")
+                return 2
+        else:
+            import sys
+            text = sys.stdin.read()
+        headers_text = None
+        if args.headers:
+            try:
+                headers_text = Path(args.headers).read_text(encoding="utf-8")
+            except OSError as exc:
+                print(f"REFUSED: headers file unreadable: {exc}")
+                return 2
+        result = message_check.check_message(
+            text, register, args.supplier, headers_text)
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            message_check.print_result(result)
+        return {"NO-CHANGE-DETECTED": 0, "HOLD": 4,
+                "DO-NOT-PAY": 5}[result["verdict"]]
     if args.command == "import-suppliers":
         try:
             register = load_register(args.register)
