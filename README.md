@@ -3,6 +3,8 @@
 Check a supplier payment before money moves. PAY, HOLD, or DO-NOT-PAY,
 with evidence for every line.
 
+![Supplier Payment Gate demo: PAY, HOLD and DO-NOT-PAY outcomes](assets/demo.gif)
+
 Invoice fraud works by changing one thing: the bank details. A real
 invoice, a lookalike email, new account, urgency, and the payment is
 gone. This gate makes that change impossible to pay by accident.
