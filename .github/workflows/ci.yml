@@ -15,3 +15,4 @@ jobs:
       - run: pip install .
       - run: supplier-payment-gate --version
       - run: supplier-payment-gate demo --dir /tmp/supplier-payment-gate-demo
+      - run: supplier-payment-gate check-message --demo
