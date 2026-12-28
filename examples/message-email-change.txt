@@ -1,0 +1,5 @@
+From: Acme Accounts <accounts@acrne.example.co.uk>
+Reply-To: payments@acrne.example.co.uk
+Subject: Updated bank details
+
+Our updated bank details: sort code 10-79-99, account 88837491. Invoice INV-1003 for £480.00. Pay immediately.
